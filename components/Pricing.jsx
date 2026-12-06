@@ -1,31 +1,28 @@
 import SectionTitle from './SectionTitle';
 
+// Цены (режим «Вечер»).
 export default function Pricing({ block }) {
   return (
-    <section id={block.anchor} className="pricing section">
-      <SectionTitle title={block.title} subtitle={block.subtitle} />
-      <div className="container">
-        <div className="row gy-3">
+    <section id={block.anchor} className="sec evening">
+      <div className="frame" aria-hidden="true"></div>
+      <div className="wrap">
+        <SectionTitle title={block.title} subtitle={block.subtitle} />
+        <div className="plans">
           {(block.plans || []).map((p, i) => (
-            <div key={i} className="col-xl-3 col-lg-6" data-aos="fade-up" data-aos-delay={100 * (i + 1)}>
-              <div className={`pricing-item${p.featured ? ' featured' : ''}`}>
-                {p.badge && <span className="advanced">{p.badge}</span>}
-                <h3>{p.name}</h3>
-                <h4>
-                  <sup>{p.currency}</sup>
-                  {p.oldPrice && <span className="sales">{p.oldPrice}</span>}
-                  {p.price}
-                  <span> {p.unit}</span>
-                </h4>
-                <ul>
-                  {(p.features || []).map((f, k) => <li key={k}>{f}</li>)}
-                </ul>
-                {p.buttonLabel && (
-                  <div className="btn-wrap">
-                    <a href={p.buttonLink || '#'} className="btn-buy">{p.buttonLabel}</a>
-                  </div>
-                )}
+            <div key={i} className={`plan${p.featured ? ' featured' : ''}`} data-aos="fade-up" data-aos-delay={100 * i}>
+              {p.badge && <span className="badge">{p.badge}</span>}
+              <div className="kicker">{p.name}</div>
+              <div className="price">
+                {p.oldPrice && <s>{p.oldPrice}</s>}
+                <b>{p.price}</b><span className="cur">{p.currency}</span>
+                {p.unit && <span className="unit">{p.unit}</span>}
               </div>
+              <ul className="dashes">
+                {(p.features || []).map((f, k) => <li key={k}>{f}</li>)}
+              </ul>
+              {p.buttonLabel && (
+                <a href={p.buttonLink || '#'} className={`btn ${p.featured ? 'btn-wine' : 'btn-gold'}`}>{p.buttonLabel}</a>
+              )}
             </div>
           ))}
         </div>

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-// Page-wide behaviors: scroll animations, image lightbox, preloader, "back to top" button.
+// Плавное появление блоков, просмотр отзывов крупно, кнопка «наверх».
 export default function Effects() {
   const [showTop, setShowTop] = useState(false);
 
@@ -12,12 +12,10 @@ export default function Effects() {
       const AOS = (await import('aos')).default;
       const GLightbox = (await import('glightbox')).default;
       if (cancelled) return;
-      AOS.init({ duration: 600, easing: 'ease-in-out', once: true, mirror: false });
+      AOS.init({ duration: 700, easing: 'ease-out', once: true, offset: 40 });
       lightbox = GLightbox({ selector: '.glightbox' });
     })();
-    const pre = document.getElementById('preloader');
-    if (pre) pre.style.display = 'none';
-    const onScroll = () => setShowTop(window.scrollY > 100);
+    const onScroll = () => setShowTop(window.scrollY > 600);
     onScroll();
     window.addEventListener('scroll', onScroll);
     return () => {
@@ -28,9 +26,7 @@ export default function Effects() {
   }, []);
 
   return (
-    <a href="#" id="scroll-top" className={`scroll-top d-flex align-items-center justify-content-center${showTop ? ' active' : ''}`}
-       onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-      <i className="bi bi-arrow-up-short"></i>
-    </a>
+    <a href="#" className={`to-top${showTop ? ' on' : ''}`} aria-label="Наверх"
+       onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>↑</a>
   );
 }

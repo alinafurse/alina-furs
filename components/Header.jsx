@@ -3,73 +3,47 @@ import { useEffect, useState } from 'react';
 
 export default function Header({ site }) {
   const [open, setOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null);
-  const [active, setActive] = useState('#hero');
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    document.body.classList.toggle('mobile-nav-active', open);
+    document.body.classList.toggle('menu-open', open);
   }, [open]);
 
   useEffect(() => {
-    const links = site.nav.flatMap((n) => [n, ...(n.children || [])]).map((n) => n.href);
-    const onScroll = () => {
-      document.body.classList.toggle('scrolled', window.scrollY > 100);
-      let current = null;
-      links.forEach((href) => {
-        if (!href || href === '#' || !href.startsWith('#')) return;
-        const el = document.querySelector(href);
-        if (!el) return;
-        const pos = window.scrollY + 200;
-        if (pos >= el.offsetTop && pos <= el.offsetTop + el.offsetHeight) current = href;
-      });
-      setActive(current);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
-  }, [site]);
+  }, []);
+
+  const close = () => setOpen(false);
 
   return (
-    <header id="header" className="header d-flex align-items-center fixed-top">
-      <div className="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-        <a href="#hero" className="logo d-flex align-items-center">
-          {site.logo && <img src={site.logo} alt={site.title} />}
+    <header className={`header${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}`}>
+      <div className="wrap header-row">
+        <a href="#hero" className="logo" onClick={close}>
+          {site.logo ? <img src={site.logo} alt={site.title} /> : site.title}
         </a>
-        <nav id="navmenu" className="navmenu">
+        <nav className="nav" aria-label="Меню">
           <ul>
-            {site.nav.map((item, i) =>
-              item.children && item.children.length > 0 ? (
-                <li key={i} className="dropdown">
-                  <a href="#" className={openDropdown === i ? 'active' : ''} onClick={(e) => e.preventDefault()}>
-                    <span>{item.label}</span>{' '}
-                    <i
-                      className="bi bi-chevron-down toggle-dropdown"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setOpenDropdown(openDropdown === i ? null : i);
-                      }}
-                    ></i>
-                  </a>
-                  <ul className={openDropdown === i ? 'dropdown-active' : ''}>
-                    {item.children.map((child, j) => (
-                      <li key={j}>
-                        <a href={child.href} onClick={() => setOpen(false)}>{child.label}</a>
-                      </li>
+            {site.nav.map((item, i) => (
+              <li key={i} className={item.children && item.children.length ? 'has-sub' : ''}>
+                <a href={item.href} onClick={close}>{item.label}</a>
+                {item.children && item.children.length > 0 && (
+                  <ul className="sub">
+                    {item.children.filter((c) => c.href && c.href !== '#').map((c, j) => (
+                      <li key={j}><a href={c.href} onClick={close}>{c.label}</a></li>
                     ))}
                   </ul>
-                </li>
-              ) : (
-                <li key={i}>
-                  <a href={item.href} className={active === item.href ? 'active' : ''} onClick={() => setOpen(false)}>
-                    {item.label}
-                  </a>
-                </li>
-              )
-            )}
+                )}
+              </li>
+            ))}
           </ul>
-          <i className={`mobile-nav-toggle d-xl-none bi ${open ? 'bi-x' : 'bi-list'}`} onClick={() => setOpen(!open)}></i>
         </nav>
+        <button type="button" className="burger" aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+                aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span></span><span></span>
+        </button>
       </div>
     </header>
   );

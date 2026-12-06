@@ -1,25 +1,20 @@
-export default function Footer({ footer }) {
+export default function Footer({ footer, logo }) {
   const socials = (footer.socials || []).filter((s) => s.url);
   return (
-    <footer id="footer" className="footer dark-background">
-      <div className="container">
-        <h3 className="sitename">{footer.siteName}</h3>
-        <p>{footer.description}</p>
+    <footer className="footer">
+      <div className="wrap">
+        <div className="foot-name">{footer.siteName}</div>
+        {footer.description && <p className="foot-desc">{footer.description}</p>}
         {socials.length > 0 && (
-          <div className="social-links d-flex justify-content-center">
+          <div className="foot-socials">
             {socials.map((s, i) => (
-              <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">
-                <i className={`bi bi-${s.icon}`}></i>
-              </a>
+              <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{s.icon}</a>
             ))}
           </div>
         )}
-        <div className="container">
-          <div className="copyright">
-            <span>Copyright</span> <strong className="px-1 sitename">{footer.copyrightName}</strong><br />
-            <span>All Rights Reserved</span>
-          </div>
-          <div className="credits">{footer.credits}</div>
+        <span className="gold-line" aria-hidden="true"></span>
+        <div className="foot-copy">
+          © {footer.copyrightName}{footer.credits ? ` · ${footer.credits}` : ''}
         </div>
       </div>
     </footer>

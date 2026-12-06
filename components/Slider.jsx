@@ -1,24 +1,10 @@
-'use client';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
-
+// Лента фото: листается пальцем, без скриптов.
 export default function Slider({ slides }) {
   return (
-    <Swiper
-      className="portfolio-details-slider"
-      modules={[Autoplay, Navigation, Pagination]}
-      loop={slides.length > 1}
-      speed={600}
-      autoplay={{ delay: 5000 }}
-      slidesPerView="auto"
-      navigation
-      pagination={{ clickable: true }}
-    >
+    <div className="photo-row" data-aos="fade">
       {slides.map((src, i) => (
-        <SwiperSlide key={i}>
-          <img src={src} alt="" />
-        </SwiperSlide>
+        <img key={i} src={src} alt="" loading="lazy" />
       ))}
-    </Swiper>
+    </div>
   );
 }

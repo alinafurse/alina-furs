@@ -1,9 +1,13 @@
-export default function SectionTitle({ title, subtitle, style }) {
+import Accent from './Accent';
+
+export default function SectionTitle({ title, subtitle, kicker }) {
   if (!title && !subtitle) return null;
   return (
-    <div className="container section-title" data-aos="fade-up" style={style}>
-      {title && <h2>{title}</h2>}
-      {subtitle && <p>{subtitle}</p>}
+    <div className="sec-head" data-aos="fade-up">
+      {kicker && <div className="kicker">{kicker}</div>}
+      {title && <h2 className="h2"><Accent text={title} /></h2>}
+      <span className="gold-line" aria-hidden="true"></span>
+      {subtitle && <p className="lead">{subtitle}</p>}
     </div>
   );
 }

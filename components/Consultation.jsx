@@ -1,28 +1,30 @@
+import Accent from './Accent';
+
+// Личная работа (режим «Вечер»).
 export default function Consultation({ block }) {
   return (
-    <section id={block.anchor} className="about section section-bg dark-background">
-      <div className="container position-relative">
-        <div className="row gy-5">
-          <div className="content col-xl-5 d-flex flex-column" data-aos="fade-up" data-aos-delay="100">
-            <h3>{block.heading}</h3>
-            <p>{block.text}</p>
-            {block.buttonLabel && (
-              <a href={block.buttonLink || '#'} className="btn-get-started animate__animated animate__fadeInUp scrollto">
-                {block.buttonLabel}
-              </a>
-            )}
-          </div>
-          <div className="col-xl-7" data-aos="fade-up" data-aos-delay="200">
-            <div className="row gy-4">
-              {(block.items || []).map((it, i) => (
-                <div key={i} className="col-md-6 icon-box position-relative">
-                  <i className={`bi bi-${it.icon || 'magic'}`}></i>
-                  <h4>{it.link ? <a href={it.link} className="stretched-link">{it.title}</a> : it.title}</h4>
-                  <p>{it.text}</p>
-                </div>
-              ))}
+    <section id={block.anchor} className="sec evening">
+      <div className="frame" aria-hidden="true"></div>
+      <div className="wrap cons-grid">
+        <div className="cons-text" data-aos="fade-up">
+          {block.kicker && <div className="kicker">{block.kicker}</div>}
+          <h2 className="h2"><Accent text={block.heading} /></h2>
+          <span className="gold-line" aria-hidden="true"></span>
+          <p className="lead">{block.text}</p>
+          {block.buttonLabel && (
+            <a href={block.buttonLink || '#'} className="btn btn-gold">{block.buttonLabel}</a>
+          )}
+        </div>
+        <div className="steps">
+          {(block.items || []).map((it, i) => (
+            <div key={i} className="step" data-aos="fade-up" data-aos-delay={100 * i}>
+              <span className="num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 className="h4"><Accent text={it.title} /></h3>
+                <p>{it.text}</p>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

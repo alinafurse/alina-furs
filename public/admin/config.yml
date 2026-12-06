@@ -116,12 +116,14 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: hero}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
+                  - {label: "Фото на первом экране", name: photo, widget: image, required: false}
                   - label: "Слайды"
                     name: slides
                     widget: list
                     summary: "{{fields.title}}"
                     fields:
-                      - {label: "Заголовок", name: title, widget: string}
+                      - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                       - {label: "Текст", name: text, widget: text, required: false}
                       - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                       - {label: "Ссылка кнопки (#раздел или адрес)", name: buttonLink, widget: string, required: false}
@@ -131,7 +133,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: about}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - {label: "Левая колонка", name: left, widget: markdown}
                   - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
@@ -143,7 +145,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: features}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Вкладки"
                     name: tabs
@@ -163,7 +165,7 @@ collections:
                 widget: object
                 fields:
                   - {label: "Название блока для меню (латиницей, без пробелов)", name: anchor, widget: string, required: false}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Карточки"
                     name: cards
@@ -198,7 +200,7 @@ collections:
         {label: "X (Twitter)", value: "twitter-x"},
         {label: "LinkedIn", value: "linkedin"}
       ]}
-                      - {label: "Заголовок", name: title, widget: string}
+                      - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                       - {label: "Текст", name: text, widget: text}
                       - {label: "Ссылка (необязательно)", name: link, widget: string, required: false}
               - label: "Тёмный блок с кнопкой (консультация)"
@@ -206,6 +208,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: cons}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Заголовок", name: heading, widget: string}
                   - {label: "Текст", name: text, widget: text}
                   - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
@@ -243,7 +246,7 @@ collections:
         {label: "X (Twitter)", value: "twitter-x"},
         {label: "LinkedIn", value: "linkedin"}
       ]}
-                      - {label: "Заголовок", name: title, widget: string}
+                      - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                       - {label: "Текст", name: text, widget: text}
                       - {label: "Ссылка (необязательно)", name: link, widget: string, required: false}
               - label: "Обо мне (слайдер и текст)"
@@ -251,7 +254,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: portfolio}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - {label: "Фотографии для слайдера", name: slides, widget: list, field: {label: "Фото", name: photo, widget: image}}
                   - {label: "Цитата", name: quote, widget: text}
@@ -264,7 +267,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: testimonials}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Отзывы"
                     name: items
@@ -279,7 +282,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: pricing}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Тарифы"
                     name: plans
@@ -301,7 +304,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: faq}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Вопросы"
                     name: items
@@ -315,7 +318,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: contact}
-                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Контакты слева"
                     name: contacts
