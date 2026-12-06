@@ -419,3 +419,6 @@ p:last-child { margin-bottom: 0; }
 .cons-body { margin-bottom: 30px; color: var(--cream); opacity: .92; }
 .plans-note { margin: 28px 0 0; max-width: 760px; font-size: 15px; color: var(--cream); opacity: .8; }
 .contact-val a { border-bottom: 1px solid rgba(91, 36, 51, .3); }
+
+/* Открытое меню: без размытия у шапки, иначе меню сжимается до высоты шапки */
+.header.open { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--milk); }
