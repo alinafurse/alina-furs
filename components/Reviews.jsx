@@ -49,6 +49,12 @@ export default function Reviews({ block }) {
                     </div>
                   )}
                   {e.text && <blockquote><Lines text={e.text} /></blockquote>}
+                  {e.transcript && (
+                    <details className="rv-tr">
+                      <summary>Читать расшифровку</summary>
+                      <p><Lines text={e.transcript} /></p>
+                    </details>
+                  )}
                   {e.tag && <figcaption>{e.tag}</figcaption>}
                 </div>
               ))}
