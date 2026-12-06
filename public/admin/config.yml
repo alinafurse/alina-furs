@@ -311,7 +311,8 @@ collections:
                         summary: "{{fields.title}}"
                         fields:
                           - {label: "Главная фраза", name: title, widget: string}
-                          - {label: "Текст отзыва", name: text, widget: text}
+                          - {label: "Скриншоты", name: images, widget: list, required: false, field: {label: "Скриншот", name: image, widget: image}}
+                          - {label: "Текст отзыва (если без скриншота)", name: text, widget: text, required: false}
                           - {label: "Подпись (формат работы)", name: tag, widget: string, required: false}
               - label: "Цены"
                 name: pricing

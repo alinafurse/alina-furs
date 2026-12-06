@@ -497,3 +497,11 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
   .rv-more { display: none; }
   .rv-hint { display: block; text-align: center; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 }
+
+/* Отзывы-скриншоты */
+.rv-shot { padding: 22px 18px 18px; }
+.rv-shot .rv-title { margin-right: 0; font-size: 23px; }
+.rv-imgs { display: grid; gap: 8px; }
+.rv-imgs a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid rgba(43, 26, 30, .08); background: #fff; }
+.rv-imgs img { width: 100%; }
+@media (max-width: 759px) { .rv-shot { flex-basis: 82%; } .rv-imgs { max-height: 560px; overflow-y: auto; } }
