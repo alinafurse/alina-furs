@@ -1,3 +1,4 @@
+import Markdown from 'react-markdown';
 import Accent from './Accent';
 
 // Личная работа (режим «Вечер»).
@@ -11,6 +12,7 @@ export default function Consultation({ block }) {
           <h2 className="h2"><Accent text={block.heading} /></h2>
           <span className="gold-line" aria-hidden="true"></span>
           <p className="lead">{block.text}</p>
+          {block.body && <div className="md cons-body"><Markdown>{block.body}</Markdown></div>}
           {block.buttonLabel && (
             <a href={block.buttonLink || '#'} className="btn btn-gold">{block.buttonLabel}</a>
           )}

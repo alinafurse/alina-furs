@@ -5,7 +5,7 @@ export default function Gallery({ block }) {
   return (
     <section id={block.anchor} className="sec sand">
       <div className="wrap">
-        <SectionTitle title={block.title} subtitle={block.subtitle} />
+        <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
         <div className="reviews" data-aos="fade-up">
           {(block.items || []).map((it, i) => (
             <a key={i} href={it.image} data-gallery="reviews" className="glightbox review">

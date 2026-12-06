@@ -145,6 +145,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: features}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Вкладки"
@@ -165,6 +166,7 @@ collections:
                 widget: object
                 fields:
                   - {label: "Название блока для меню (латиницей, без пробелов)", name: anchor, widget: string, required: false}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Карточки"
@@ -211,6 +213,7 @@ collections:
                   - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Заголовок", name: heading, widget: string}
                   - {label: "Текст", name: text, widget: text}
+                  - {label: "Подробный текст (необязательно)", name: body, widget: markdown, required: false}
                   - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                   - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
                   - label: "Пункты справа"
@@ -282,6 +285,7 @@ collections:
                 widget: object
                 fields:
                   - {name: anchor, widget: hidden, default: pricing}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
                   - label: "Тарифы"
@@ -299,6 +303,7 @@ collections:
                       - {label: "Что входит", name: features, widget: list, field: {label: "Пункт", name: item, widget: text}}
                       - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                       - {label: "Ссылка кнопки (оплата)", name: buttonLink, widget: string, required: false}
+                  - {label: "Примечание под ценами", name: note, widget: text, required: false}
               - label: "Вопросы и ответы"
                 name: faq
                 widget: object
@@ -355,6 +360,7 @@ collections:
       ]}
                       - {label: "Название (Telegram, Email...)", name: label, widget: string}
                       - {label: "Значение", name: value, widget: string}
+                      - {label: "Ссылка (необязательно)", name: link, widget: string, required: false}
                   - {label: "Адрес формы Formspree", name: formspreeUrl, widget: string}
                   - {label: "Подсказка: имя", name: namePlaceholder, widget: string}
                   - {label: "Подсказка: email", name: emailPlaceholder, widget: string}

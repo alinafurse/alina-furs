@@ -6,7 +6,7 @@ export default function Pricing({ block }) {
     <section id={block.anchor} className="sec evening">
       <div className="frame" aria-hidden="true"></div>
       <div className="wrap">
-        <SectionTitle title={block.title} subtitle={block.subtitle} />
+        <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
         <div className="plans">
           {(block.plans || []).map((p, i) => (
             <div key={i} className={`plan${p.featured ? ' featured' : ''}`} data-aos="fade-up" data-aos-delay={100 * i}>
@@ -26,6 +26,7 @@ export default function Pricing({ block }) {
             </div>
           ))}
         </div>
+        {block.note && <p className="plans-note">{block.note}</p>}
       </div>
     </section>
   );

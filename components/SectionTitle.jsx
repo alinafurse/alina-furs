@@ -1,4 +1,5 @@
 import Accent from './Accent';
+import Lines from './Lines';
 
 export default function SectionTitle({ title, subtitle, kicker }) {
   if (!title && !subtitle) return null;
@@ -7,7 +8,7 @@ export default function SectionTitle({ title, subtitle, kicker }) {
       {kicker && <div className="kicker">{kicker}</div>}
       {title && <h2 className="h2"><Accent text={title} /></h2>}
       <span className="gold-line" aria-hidden="true"></span>
-      {subtitle && <p className="lead">{subtitle}</p>}
+      {subtitle && <p className="lead"><Lines text={subtitle} /></p>}
     </div>
   );
 }

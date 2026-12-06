@@ -1,52 +1,20 @@
 {
-  "title": "Алина Фурс",
+  "title": "Алина Фурс — психолог и проводник",
   "logo": "/uploads/logo.png",
   "nav": [
     {
-      "label": "Главная",
-      "href": "#hero",
-      "children": []
-    },
-    {
-      "label": "Закрытое сообщество",
-      "href": "#about",
-      "children": []
-    },
-    {
-      "label": "Сборник",
-      "href": "#",
-      "children": [
-        {
-          "label": "Сборник",
-          "href": "#"
-        },
-        {
-          "label": "Сборник «отношения»",
-          "href": "#features"
-        },
-        {
-          "label": "Сборник «самооценка»",
-          "href": "#features"
-        },
-        {
-          "label": "Сборник «состояние»",
-          "href": "#features"
-        }
-      ]
-    },
-    {
-      "label": "Личные консультации",
+      "label": "Личная работа",
       "href": "#cons",
       "children": []
     },
     {
-      "label": "Цена",
-      "href": "#pricing",
+      "label": "Обо мне",
+      "href": "#portfolio",
       "children": []
     },
     {
-      "label": "Алина Фурс",
-      "href": "#portfolio",
+      "label": "Сборники",
+      "href": "#features",
       "children": []
     },
     {
@@ -55,20 +23,30 @@
       "children": []
     },
     {
-      "label": "Как связаться",
+      "label": "Цены",
+      "href": "#pricing",
+      "children": []
+    },
+    {
+      "label": "Вопросы",
+      "href": "#faq",
+      "children": []
+    },
+    {
+      "label": "Контакты",
       "href": "#contact",
       "children": []
     }
   ],
   "footer": {
-    "siteName": "Alina Furs",
-    "description": "Психолог с высшим образованием и духовным взглядом на жизнь",
+    "siteName": "Алина Фурс",
+    "description": "Психолог и проводник для прекрасных женщин",
     "socials": [],
-    "copyrightName": "Shepelenko",
-    "credits": "© Spain 2026"
+    "copyrightName": "Алина Фурс",
+    "credits": "2026"
   },
   "chatButton": {
-    "enabled": true,
+    "enabled": false,
     "title": "Как мы можем помочь?",
     "emailLabel": "Email:",
     "messageLabel": "Сообщение:",

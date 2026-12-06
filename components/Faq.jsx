@@ -4,7 +4,7 @@ export default function Faq({ block }) {
   return (
     <section id={block.anchor} className="sec milk">
       <div className="wrap narrow">
-        <SectionTitle title={block.title} subtitle={block.subtitle} />
+        <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
         <div className="faq" data-aos="fade-up">
           {(block.items || []).map((it, i) => (
             <details key={i} open={i === 0}>

@@ -415,3 +415,7 @@ p:last-child { margin-bottom: 0; }
   .evening .frame { inset: 12px; }
   .hero .frame { top: calc(var(--header-h) + 2px); }
 }
+
+.cons-body { margin-bottom: 30px; color: var(--cream); opacity: .92; }
+.plans-note { margin: 28px 0 0; max-width: 760px; font-size: 15px; color: var(--cream); opacity: .8; }
+.contact-val a { border-bottom: 1px solid rgba(91, 36, 51, .3); }

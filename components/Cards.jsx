@@ -5,7 +5,7 @@ export default function Cards({ block }) {
   return (
     <section id={block.anchor} className="sec sand">
       <div className="wrap">
-        <SectionTitle title={block.title} subtitle={block.subtitle} />
+        <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
         <div className="cards">
           {(block.cards || []).map((c, i) => {
             const inner = (

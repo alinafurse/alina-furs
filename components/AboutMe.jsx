@@ -7,7 +7,7 @@ export default function AboutMe({ block }) {
   return (
     <section id={block.anchor} className="sec milk">
       <div className="wrap">
-        <SectionTitle title={block.title} subtitle={block.subtitle} />
+        <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
         {block.slides && block.slides.length > 0 && <Slider slides={block.slides} />}
         <div className="two-col about-me">
           <figure className="quote" data-aos="fade-up">

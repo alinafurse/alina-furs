@@ -26,13 +26,15 @@ export default function Contact({ block }) {
   return (
     <section id={block.anchor} className="sec sky">
       <div className="wrap">
-        <SectionTitle title={block.title} subtitle={block.subtitle} />
+        <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
         <div className="contact-grid">
           <div className="contacts" data-aos="fade-up">
             {(block.contacts || []).map((c, i) => (
               <div key={i} className="glass contact-item">
                 <div className="kicker">{c.label}</div>
-                <div className="contact-val">{c.value}</div>
+                <div className="contact-val">
+                  {c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer">{c.value}</a> : c.value}
+                </div>
               </div>
             ))}
           </div>
