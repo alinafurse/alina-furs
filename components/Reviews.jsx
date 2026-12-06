@@ -35,20 +35,23 @@ export default function Reviews({ block }) {
         )}
         <div className="rv-grid" key={active}>
           {items.map((it, i) => (
-            <figure key={i} className={`rv${(it.images || []).length ? ' rv-shot' : ''}`}>
-              {!(it.images || []).length && <span className="rv-q" aria-hidden="true">«</span>}
-              {it.title && <h3 className="rv-title">{it.title}</h3>}
-              {(it.images || []).length > 0 && (
-                <div className="rv-imgs">
-                  {it.images.map((src, k) => (
-                    <a key={k} href={src} className="glightbox" data-gallery={`rv-${active}`}>
-                      <img src={src} alt="Скриншот отзыва" loading="lazy" />
-                    </a>
-                  ))}
+            <figure key={i} className={`rv rv-shot${(it.stack || []).length ? ' rv-stack' : ''}`}>
+              {((it.stack || []).length ? it.stack : [it]).map((e, j) => (
+                <div key={j} className="rv-entry">
+                  {e.title && <h3 className="rv-title">{e.title}</h3>}
+                  {(e.images || []).length > 0 && (
+                    <div className="rv-imgs">
+                      {e.images.map((src, k) => (
+                        <a key={k} href={src} className="glightbox" data-gallery={`rv-${active}`}>
+                          <img src={src} alt="Скриншот отзыва" loading="lazy" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                  {e.text && <blockquote><Lines text={e.text} /></blockquote>}
+                  {e.tag && <figcaption>{e.tag}</figcaption>}
                 </div>
-              )}
-              {it.text && <blockquote><Lines text={it.text} /></blockquote>}
-              {it.tag && <figcaption>{it.tag}</figcaption>}
+              ))}
             </figure>
           ))}
         </div>
