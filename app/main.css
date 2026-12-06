@@ -472,3 +472,28 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 /* Фото сборников — вертикальные */
 .tab-img img { aspect-ratio: 4 / 5; }
 @media (min-width: 900px) { .tab-img img { aspect-ratio: auto; min-height: 640px; } }
+
+/* Отзывы текстом */
+.rv-grid { columns: 1; column-gap: 20px; animation: fadeUp .5s ease; }
+@media (min-width: 760px) { .rv-grid { columns: 2; } }
+@media (min-width: 1100px) { .rv-grid { columns: 3; column-gap: 24px; } }
+.rv {
+  break-inside: avoid; margin: 0 0 18px; padding: 28px 24px 24px; position: relative;
+  background: var(--milk); border-radius: var(--radius-card);
+  box-shadow: 0 18px 36px -30px rgba(91, 36, 51, .5);
+}
+.rv-q { position: absolute; top: 14px; right: 22px; font-family: var(--serif); font-size: 64px; line-height: 1; color: var(--gold); opacity: .7; }
+.rv-title { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 25px; line-height: 1.2; color: var(--wine); margin: 0 36px 14px 0; }
+.rv blockquote { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.rv figcaption { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(201, 164, 106, .45); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.rv-more { text-align: center; margin-top: 18px; }
+/* На телефоне отзывы листаются вбок */
+.rv-hint { display: none; }
+@media (max-width: 759px) {
+  .rv-grid { columns: auto; display: flex; gap: 14px; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; scrollbar-width: none; }
+  .rv-grid::-webkit-scrollbar { display: none; }
+  .rv { flex: 0 0 86%; margin: 0; scroll-snap-align: center; }
+  .rv-more { display: none; }
+  .rv-hint { display: block; text-align: center; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+}

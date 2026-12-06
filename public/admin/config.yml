@@ -290,6 +290,29 @@ collections:
                       - {label: "Скриншот отзыва", name: image, widget: image}
                       - {label: "Имя", name: name, widget: string, required: false}
                       - {label: "Звёзд (0-5)", name: stars, widget: number, default: 5, min: 0, max: 5, value_type: int}
+              - label: "Отзывы (текстом)"
+                name: reviews
+                widget: object
+                fields:
+                  - {name: anchor, widget: hidden, default: testimonials}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
+                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
+                  - {label: "Сколько показывать сразу", name: limit, widget: number, default: 6, value_type: int}
+                  - label: "Группы (например: Личная работа, Сборники)"
+                    name: groups
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - {label: "Название группы", name: label, widget: string}
+                      - label: "Отзывы"
+                        name: items
+                        widget: list
+                        summary: "{{fields.title}}"
+                        fields:
+                          - {label: "Главная фраза", name: title, widget: string}
+                          - {label: "Текст отзыва", name: text, widget: text}
+                          - {label: "Подпись (формат работы)", name: tag, widget: string, required: false}
               - label: "Цены"
                 name: pricing
                 widget: object
