@@ -19,6 +19,11 @@ export default function Hero({ block }) {
         <div className="hero-text">
           {block.kicker && <div className="kicker">{block.kicker}</div>}
           <h1 className="h1"><Accent text={main.title} /></h1>
+          {block.gifts && (
+            <p className="hero-gifts"><span className="hg-in">
+              {block.gifts.split('·').map((g, i) => <span key={i}>{g.trim()}</span>)}
+            </span></p>
+          )}
           <span className="gold-line" aria-hidden="true"></span>
           {main.text && <p className="hero-lead"><Lines text={main.text} /></p>}
           <div className="btn-row">

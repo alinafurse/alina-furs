@@ -118,6 +118,7 @@ collections:
                   - {name: anchor, widget: hidden, default: hero}
                   - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Фото на первом экране", name: photo, widget: image, required: false}
+                  - {label: "Строка под заголовком (через ·)", name: gifts, widget: string, required: false}
                   - {label: "Оформление первого экрана", name: mode, widget: select, default: sky, options: [{label: "Голубое (Небо)", value: sky}, {label: "Бежевое (Молоко)", value: milk}, {label: "Бордо (Вечер)", value: evening}]}
                   - label: "Слайды"
                     name: slides
