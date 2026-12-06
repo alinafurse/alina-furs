@@ -436,3 +436,16 @@ p:last-child { margin-bottom: 0; }
 .practices .plus { flex: none; width: 16px; height: 16px; }
 .practices details p { margin: 0 0 16px 44px; font-size: 16px; }
 .practices details[open] .plus::after { transform: rotate(0); }
+
+/* Цены рядом с продуктом: 2 тарифа — шире, светлый режим */
+@media (min-width: 1150px) { .plans.n2 { grid-template-columns: repeat(2, 1fr); max-width: 900px; } .plans.n3 { grid-template-columns: repeat(3, 1fr); } }
+.prices.milk .sec-head { margin-bottom: 32px; }
+.milk .plan { background: var(--sand); border-color: transparent; color: var(--ink); }
+.milk .plan .kicker { color: var(--wine); }
+.milk .plan .price b, .milk .plan .price .cur { color: var(--wine); }
+.milk .plan.featured { background: linear-gradient(160deg, var(--wine) 0%, var(--wine-mid) 100%); color: var(--cream); border-color: var(--wine); }
+.milk .plan.featured .kicker { color: var(--gold); }
+.milk .plan.featured .price b, .milk .plan.featured .price .cur { color: var(--gold-light); }
+.milk .plans-note { color: var(--muted); opacity: 1; }
+.prices.milk { padding-top: 56px; }
+@media (min-width: 900px) { .prices.milk { padding-top: 80px; } }

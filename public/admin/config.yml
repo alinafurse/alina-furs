@@ -293,7 +293,8 @@ collections:
                 name: pricing
                 widget: object
                 fields:
-                  - {name: anchor, widget: hidden, default: pricing}
+                  - {label: "Название блока для меню (латиницей)", name: anchor, widget: string, default: pricing}
+                  - {label: "Оформление", name: mode, widget: select, default: evening, options: [{label: "Бордо (Вечер)", value: evening}, {label: "Светлое (Молоко)", value: milk}]}
                   - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
