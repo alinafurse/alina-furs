@@ -6,6 +6,7 @@ import Consultation from './Consultation';
 import AboutMe from './AboutMe';
 import Gallery from './Gallery';
 import Reviews from './Reviews';
+import Recognize from './Recognize';
 import Pricing from './Pricing';
 import Faq from './Faq';
 import Contact from './Contact';
@@ -20,6 +21,7 @@ const BLOCKS = {
   aboutMe: AboutMe,
   gallery: Gallery,
   reviews: Reviews,
+  recognize: Recognize,
   pricing: Pricing,
   faq: Faq,
   contact: Contact,

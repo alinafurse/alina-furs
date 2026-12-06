@@ -528,3 +528,11 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 .hero-trust li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 .evening .hero-trust li { color: var(--cream); }
 @media (max-width: 480px) { .hero-light .btn-row .btn { flex: 1 1 100%; } }
+
+/* Узнаёшь себя? */
+.rec-grid { display: grid; gap: 16px; }
+@media (min-width: 900px) { .rec-grid.n3 { grid-template-columns: repeat(3, 1fr); gap: 24px; } .rec-grid.n2 { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.rec-col { background: var(--sand); border-radius: var(--radius-card); padding: 28px 24px 10px; }
+.rec-col .h4 { margin-bottom: 18px; color: var(--wine); }
+.rec-col .dots li { font-size: 16px; }
+.rec-foot { margin-top: 36px; display: grid; gap: 22px; justify-items: start; max-width: 640px; }

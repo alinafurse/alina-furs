@@ -294,6 +294,24 @@ collections:
                       - {label: "Скриншот отзыва", name: image, widget: image}
                       - {label: "Имя", name: name, widget: string, required: false}
                       - {label: "Звёзд (0-5)", name: stars, widget: number, default: 5, min: 0, max: 5, value_type: int}
+              - label: "Узнаёшь себя? (запросы колонками)"
+                name: recognize
+                widget: object
+                fields:
+                  - {name: anchor, widget: hidden, default: recognize}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
+                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
+                  - label: "Колонки"
+                    name: columns
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - {label: "Название колонки", name: title, widget: string}
+                      - {label: "Пункты", name: items, widget: list, field: {label: "Пункт", name: item, widget: text}}
+                  - {label: "Текст внизу", name: note, widget: text, required: false}
+                  - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
+                  - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
               - label: "Отзывы (текстом)"
                 name: reviews
                 widget: object
