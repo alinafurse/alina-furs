@@ -449,3 +449,23 @@ p:last-child { margin-bottom: 0; }
 .milk .plans-note { color: var(--muted); opacity: 1; }
 .prices.milk { padding-top: 56px; }
 @media (min-width: 900px) { .prices.milk { padding-top: 80px; } }
+
+/* Светлый первый экран (Небо / Молоко) */
+.hero-light .frame { border-color: rgba(201, 164, 106, .7); }
+.hero-light .hero-lead { color: var(--ink); opacity: 1; }
+.hero-light .hero-photo { outline-color: rgba(201, 164, 106, .8); }
+.hero.sky { background: linear-gradient(180deg, var(--sky-light) 0%, var(--sky) 100%); }
+.hero.sky .kicker { color: var(--sea); }
+.hero-light .door { background: rgba(255, 255, 255, .55); border-color: rgba(201, 164, 106, .55); }
+.hero-light .door:hover { background: rgba(255, 255, 255, .8); border-color: var(--gold); }
+.hero-light .door h3 { color: var(--ink); }
+.hero-light .door p { opacity: 1; color: var(--ink); }
+.hero-light .door .num { color: var(--wine); }
+.hero-light .door .more { color: var(--wine); }
+.hero-light .btn-ghost { border-color: rgba(91, 36, 51, .4); color: var(--wine); }
+body.hero-is-light .header:not(.scrolled):not(.open) .nav > ul > li > a { color: var(--ink); }
+body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: var(--ink); }
+@media (max-width: 767px) {
+  .hero .wrap { padding-left: calc(var(--gutter) + 14px); padding-right: calc(var(--gutter) + 14px); }
+  .hero .frame { left: 12px; right: 12px; bottom: 12px; }
+}

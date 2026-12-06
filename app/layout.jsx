@@ -1,6 +1,7 @@
 import './main.css';
 import site from '../content/site.json';
 import theme from '../content/theme.json';
+import home from '../content/home.json';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Effects from '../components/Effects';
@@ -49,7 +50,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/vendor/glightbox/css/glightbox.min.css" />
         <style dangerouslySetInnerHTML={{ __html: themeCss(theme) }} />
       </head>
-      <body>
+      <body className={['sky', 'milk'].includes((home.blocks[0] || {}).mode) ? 'hero-is-light' : ''}>
         <Header site={site} />
         {children}
         <Footer footer={site.footer} />

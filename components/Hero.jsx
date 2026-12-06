@@ -5,8 +5,10 @@ import Accent from './Accent';
 export default function Hero({ block }) {
   const [main, ...doors] = block.slides || [];
   if (!main) return null;
+  const mode = ['sky', 'milk'].includes(block.mode) ? block.mode : 'evening';
+  const light = mode !== 'evening';
   return (
-    <section id={block.anchor || 'hero'} className="hero evening">
+    <section id={block.anchor || 'hero'} className={`hero ${mode}${light ? ' hero-light' : ''}`}>
       <div className="frame" aria-hidden="true"></div>
       <div className="wrap hero-grid">
         {block.photo && (
@@ -26,7 +28,7 @@ export default function Hero({ block }) {
               </a>
             )}
             {main.buttonLabel && !main.isVideo && (
-              <a href={main.buttonLink} className="btn btn-gold">{main.buttonLabel}</a>
+              <a href={main.buttonLink} className={`btn ${light ? 'btn-wine' : 'btn-gold'}`}>{main.buttonLabel}</a>
             )}
           </div>
         </div>

@@ -27,7 +27,8 @@
     }
    ],
    "kicker": "Психолог и проводник",
-   "photo": "/uploads/hero-bali.jpg"
+   "photo": "/uploads/hero-bali.jpg",
+   "mode": "sky"
   },
   {
    "type": "consultation",
