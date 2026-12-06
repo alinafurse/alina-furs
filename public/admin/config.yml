@@ -160,6 +160,15 @@ collections:
                       - {label: "Второй список", name: list2, widget: list, required: false, field: {label: "Пункт", name: item, widget: text}}
                       - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                       - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
+                      - label: "Практики внутри (раскрывающийся список)"
+                        name: practices
+                        widget: list
+                        required: false
+                        summary: "{{fields.title}}"
+                        fields:
+                          - {label: "Название", name: title, widget: string}
+                          - {label: "Формат (аудио, письменная…)", name: format, widget: string, required: false}
+                          - {label: "Описание", name: text, widget: text}
                       - {label: "Картинка", name: image, widget: image}
               - label: "Карточки с иконками"
                 name: cards

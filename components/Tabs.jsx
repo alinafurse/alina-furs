@@ -34,6 +34,21 @@ export default function Tabs({ block }) {
                   {t.list2.map((li, k) => <li key={k}>{li}</li>)}
                 </ul>
               )}
+              {(t.practices || []).length > 0 && (
+                <div className="practices">
+                  <h4 className="h4">Что внутри · {t.practices.length} практик</h4>
+                  {t.practices.map((pr, k) => (
+                    <details key={k}>
+                      <summary>
+                        <span className="pnum">{String(k + 1).padStart(2, '0')}</span>
+                        <span className="ptitle">{pr.title}{pr.format && <em>{pr.format}</em>}</span>
+                        <span className="plus" aria-hidden="true"></span>
+                      </summary>
+                      <p>{pr.text}</p>
+                    </details>
+                  ))}
+                </div>
+              )}
               {t.buttonLabel && (
                 <a href={t.buttonLink || '#pricing'} className="btn btn-wine">{t.buttonLabel}</a>
               )}
