@@ -8,6 +8,7 @@ import Gallery from './Gallery';
 import Reviews from './Reviews';
 import Recognize from './Recognize';
 import Cta from './Cta';
+import Energy from './Energy';
 import Pricing from './Pricing';
 import Faq from './Faq';
 import Contact from './Contact';
@@ -24,6 +25,7 @@ const BLOCKS = {
   reviews: Reviews,
   recognize: Recognize,
   cta: Cta,
+  energy: Energy,
   pricing: Pricing,
   faq: Faq,
   contact: Contact,

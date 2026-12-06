@@ -581,3 +581,14 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 
 /* Подвал: соцсети */
 .foot-socials a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid rgba(227, 195, 142, .4); padding-bottom: 2px; }
+
+/* Энерготерапия */
+.en-card { padding: 28px 22px; display: grid; gap: 14px; align-content: start; }
+@media (min-width: 768px) { .en-card { padding: 40px; } }
+.en-card .h4 { color: var(--wine); }
+.en-how { font-size: 16px; }
+.en-access { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 10px; }
+.en-access li { background: rgba(255, 255, 255, .7); border-radius: 18px; padding: 14px 16px; display: grid; gap: 2px; }
+.en-access b { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--wine); }
+.en-access span { font-size: 15px; }
+.en-card .btn { justify-self: start; }

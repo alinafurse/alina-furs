@@ -18,6 +18,11 @@
       "children": []
     },
     {
+      "label": "Чистки",
+      "href": "#energy",
+      "children": []
+    },
+    {
       "label": "Обо мне",
       "href": "#portfolio",
       "children": []

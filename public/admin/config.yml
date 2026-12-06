@@ -306,6 +306,28 @@ collections:
                       - {label: "Скриншот отзыва", name: image, widget: image}
                       - {label: "Имя", name: name, widget: string, required: false}
                       - {label: "Звёзд (0-5)", name: stars, widget: number, default: 5, min: 0, max: 5, value_type: int}
+              - label: "Энерготерапия / чистки"
+                name: energy
+                widget: object
+                fields:
+                  - {name: anchor, widget: hidden, default: energy}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
+                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
+                  - {label: "Текст слева", name: body, widget: markdown}
+                  - {label: "Заголовок карточки", name: howTitle, widget: string, required: false}
+                  - {label: "Как это работает", name: how, widget: markdown, required: false}
+                  - {label: "Заголовок «Как получить»", name: accessTitle, widget: string, required: false}
+                  - label: "Варианты доступа"
+                    name: access
+                    widget: list
+                    required: false
+                    summary: "{{fields.title}}"
+                    fields:
+                      - {label: "Коротко", name: title, widget: string}
+                      - {label: "Пояснение", name: text, widget: string}
+                  - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
+                  - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
               - label: "Финальный призыв"
                 name: cta
                 widget: object
