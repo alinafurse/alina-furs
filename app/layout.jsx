@@ -6,11 +6,26 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Effects from '../components/Effects';
 import ChatButton from '../components/ChatButton';
+import StickyCta from '../components/StickyCta';
+
+const SITE_URL = 'https://alina-furs.alinafurse.workers.dev';
+const DESCRIPTION = 'Алина Фурс — психолог и проводник для женщин. Личные сессии онлайн и сборники практик: любовь к себе, отношения, ресурсное состояние.';
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: site.title,
-  description: site.footer && site.footer.description,
-  icons: { icon: '/img/favicon.ico', apple: '/img/apple-touch-icon.png' },
+  description: DESCRIPTION,
+  icons: { icon: [{ url: '/img/favicon.ico' }, { url: '/img/icon-512.png', type: 'image/png', sizes: '512x512' }], apple: '/img/apple-touch-icon.png' },
+  openGraph: {
+    type: 'website',
+    locale: 'ru_RU',
+    url: SITE_URL,
+    siteName: 'Алина Фурс',
+    title: 'Алина Фурс — пора взять своё',
+    description: DESCRIPTION,
+    images: [{ url: '/img/og.jpg', width: 1200, height: 630, alt: 'Алина Фурс — психолог и проводник' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/img/og.jpg'] },
 };
 
 const HEX = /^#[0-9a-fA-F]{3,8}$/;
@@ -55,6 +70,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer footer={site.footer} />
         <ChatButton chat={site.chatButton} accent="#5b2433" />
+        <StickyCta label={site.stickyLabel} href={site.stickyLink} />
         <Effects />
       </body>
     </html>

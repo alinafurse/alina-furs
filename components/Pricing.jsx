@@ -9,6 +9,11 @@ export default function Pricing({ block }) {
       {mode === 'evening' && <div className="frame" aria-hidden="true"></div>}
       <div className="wrap">
         <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
+        {(block.perks || []).length > 0 && (
+          <ul className="perks" data-aos="fade-up">
+            {block.perks.map((pk, i) => <li key={i}><b>{pk.title}</b>{pk.text && <span>{pk.text}</span>}</li>)}
+          </ul>
+        )}
         <div className={`plans n${plans.length}`}>
           {plans.map((p, i) => (
             <div key={i} className={`plan${p.featured ? ' featured' : ''}`} data-aos="fade-up" data-aos-delay={100 * i}>
@@ -19,6 +24,7 @@ export default function Pricing({ block }) {
                 <b>{p.price}</b><span className="cur">{p.currency}</span>
                 {p.unit && <span className="unit">{p.unit}</span>}
               </div>
+              {p.highlight && <div className="plan-hl">{p.highlight}</div>}
               <ul className="dashes">
                 {(p.features || []).map((f, k) => <li key={k}>{f}</li>)}
               </ul>

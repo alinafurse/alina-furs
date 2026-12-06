@@ -25,9 +25,12 @@ export default function Tabs({ block }) {
             {t.image && <div className="tab-img"><img src={t.image} alt="" style={t.imagePosition ? { objectPosition: t.imagePosition } : undefined} /></div>}
             <div className="tab-body">
               <h3 className="h3"><Lines text={t.heading} /></h3>
-              <ul className="dots">
-                {(t.list1 || []).map((li, k) => <li key={k}>{li}</li>)}
-              </ul>
+              {t.promise && <p className="tab-promise">{t.promise}</p>}
+              {(t.list1 || []).length > 0 && (
+                <ul className="dots">
+                  {t.list1.map((li, k) => <li key={k}>{li}</li>)}
+                </ul>
+              )}
               {t.listTitle && <h4 className="h4">{t.listTitle}</h4>}
               {(t.list2 || []).length > 0 && (
                 <ul className="dots">

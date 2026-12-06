@@ -21,6 +21,13 @@ export default function AboutMe({ block }) {
             <Markdown>{block.text}</Markdown>
           </div>
         </div>
+        {(block.stats || []).length > 0 && (
+          <div className="stats" data-aos="fade-up">
+            {block.stats.map((s, i) => (
+              <div key={i} className="stat"><b>{s.value}</b><span>{s.label}</span></div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

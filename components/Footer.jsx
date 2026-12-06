@@ -8,7 +8,7 @@ export default function Footer({ footer, logo }) {
         {socials.length > 0 && (
           <div className="foot-socials">
             {socials.map((s, i) => (
-              <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{s.icon}</a>
+              <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{s.label || s.icon}</a>
             ))}
           </div>
         )}

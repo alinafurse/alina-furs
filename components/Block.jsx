@@ -7,6 +7,7 @@ import AboutMe from './AboutMe';
 import Gallery from './Gallery';
 import Reviews from './Reviews';
 import Recognize from './Recognize';
+import Cta from './Cta';
 import Pricing from './Pricing';
 import Faq from './Faq';
 import Contact from './Contact';
@@ -22,6 +23,7 @@ const BLOCKS = {
   gallery: Gallery,
   reviews: Reviews,
   recognize: Recognize,
+  cta: Cta,
   pricing: Pricing,
   faq: Faq,
   contact: Contact,

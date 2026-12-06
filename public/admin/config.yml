@@ -91,6 +91,9 @@ collections:
         {label: "LinkedIn", value: "linkedin"}
       ]}
                   - {label: "Ссылка", name: url, widget: string}
+                  - {label: "Подпись (Telegram, Instagram…)", name: label, widget: string, required: false}
+          - {label: "Кнопка внизу экрана на телефоне: текст", name: stickyLabel, widget: string, required: false}
+          - {label: "Кнопка внизу экрана на телефоне: ссылка", name: stickyLink, widget: string, required: false}
           - label: "Плавающая кнопка «Как мы можем помочь?»"
             name: chatButton
             widget: object
@@ -160,7 +163,8 @@ collections:
                     fields:
                       - {label: "Название вкладки", name: label, widget: string}
                       - {label: "Заголовок внутри", name: heading, widget: text}
-                      - {label: "Первый список", name: list1, widget: list, field: {label: "Пункт", name: item, widget: text}}
+                      - {label: "Обещание одной строкой", name: promise, widget: string, required: false}
+                      - {label: "Первый список (необязательно)", name: list1, widget: list, required: false, field: {label: "Пункт", name: item, widget: text}}
                       - {label: "Заголовок второго списка", name: listTitle, widget: string, required: false}
                       - {label: "Второй список", name: list2, widget: list, required: false, field: {label: "Пункт", name: item, widget: text}}
                       - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
@@ -279,6 +283,14 @@ collections:
                   - {label: "Имя", name: name, widget: string}
                   - {label: "Должность", name: role, widget: string}
                   - {label: "Текст о себе", name: text, widget: markdown}
+                  - label: "Плитки-цифры"
+                    name: stats
+                    widget: list
+                    required: false
+                    summary: "{{fields.value}}"
+                    fields:
+                      - {label: "Крупно", name: value, widget: string}
+                      - {label: "Подпись", name: label, widget: string}
               - label: "Галерея отзывов"
                 name: gallery
                 widget: object
@@ -294,6 +306,18 @@ collections:
                       - {label: "Скриншот отзыва", name: image, widget: image}
                       - {label: "Имя", name: name, widget: string, required: false}
                       - {label: "Звёзд (0-5)", name: stars, widget: number, default: 5, min: 0, max: 5, value_type: int}
+              - label: "Финальный призыв"
+                name: cta
+                widget: object
+                fields:
+                  - {name: anchor, widget: hidden, default: start}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
+                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Текст", name: text, widget: text, required: false}
+                  - {label: "Кнопка 1: текст", name: buttonLabel, widget: string, required: false}
+                  - {label: "Кнопка 1: ссылка", name: buttonLink, widget: string, required: false}
+                  - {label: "Кнопка 2: текст", name: button2Label, widget: string, required: false}
+                  - {label: "Кнопка 2: ссылка", name: button2Link, widget: string, required: false}
               - label: "Узнаёшь себя? (запросы колонками)"
                 name: recognize
                 widget: object
@@ -358,10 +382,19 @@ collections:
                       - {label: "Единица (например / месяц)", name: unit, widget: string, required: false}
                       - {label: "Плашка (например: Скидка до 27.04)", name: badge, widget: string, required: false}
                       - {label: "Выделить тариф", name: featured, widget: boolean, default: false}
+                      - {label: "Плашка выгоды под ценой", name: highlight, widget: string, required: false}
                       - {label: "Что входит", name: features, widget: list, field: {label: "Пункт", name: item, widget: text}}
                       - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                       - {label: "Ссылка кнопки (оплата)", name: buttonLink, widget: string, required: false}
                   - {label: "Примечание под ценами", name: note, widget: text, required: false}
+                  - label: "Почему стоит (строки над тарифами)"
+                    name: perks
+                    widget: list
+                    required: false
+                    summary: "{{fields.title}}"
+                    fields:
+                      - {label: "Коротко", name: title, widget: string}
+                      - {label: "Пояснение", name: text, widget: string, required: false}
               - label: "Вопросы и ответы"
                 name: faq
                 widget: object

@@ -3,8 +3,18 @@
   "logo": "/uploads/logo.png",
   "nav": [
     {
+      "label": "Узнаёшь себя?",
+      "href": "#recognize",
+      "children": []
+    },
+    {
       "label": "Личная работа",
       "href": "#cons",
+      "children": []
+    },
+    {
+      "label": "Отзывы",
+      "href": "#testimonials",
       "children": []
     },
     {
@@ -15,11 +25,6 @@
     {
       "label": "Сборники",
       "href": "#features",
-      "children": []
-    },
-    {
-      "label": "Отзывы",
-      "href": "#testimonials",
       "children": []
     },
     {
@@ -36,7 +41,23 @@
   "footer": {
     "siteName": "Алина Фурс",
     "description": "Психолог и проводник для прекрасных женщин",
-    "socials": [],
+    "socials": [
+      {
+        "icon": "telegram",
+        "label": "Telegram",
+        "url": "https://t.me/alinafurss"
+      },
+      {
+        "icon": "instagram",
+        "label": "Instagram",
+        "url": "https://instagram.com/alinafurss"
+      },
+      {
+        "icon": "youtube",
+        "label": "YouTube",
+        "url": "https://youtube.com/@alinafurse"
+      }
+    ],
     "copyrightName": "Алина Фурс",
     "credits": "2026"
   },
@@ -47,5 +68,7 @@
     "messageLabel": "Сообщение:",
     "messagePlaceholder": "Напиши то что на душе",
     "formspreeUrl": "https://formspree.io/f/mojnplba"
-  }
+  },
+  "stickyLabel": "Записаться на сессию",
+  "stickyLink": "#pricing"
 }
