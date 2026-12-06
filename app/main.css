@@ -359,7 +359,7 @@ p:last-child { margin-bottom: 0; }
 .plus::before, .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--wine); transition: transform .3s; }
 .plus::after { transform: rotate(90deg); }
 .faq details[open] .plus::after { transform: rotate(0); }
-.answer { white-space: pre-line; padding: 0 0 28px; color: var(--ink); }
+.answer { white-space: pre-line; line-height: 1.75; padding: 0 0 28px; color: var(--ink); }
 
 /* ---------- Контакты (Небо) ---------- */
 .contact-grid { display: grid; gap: 16px; }
