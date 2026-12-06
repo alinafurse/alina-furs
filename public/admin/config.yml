@@ -1,7 +1,7 @@
-# Admin panel settings (Decap CMS). Replace the three YOUR-... values, see README.md.
+# Admin panel settings (Decap CMS). base_url — OAuth-помощник для входа через GitHub (временно старый, заменим на свой).
 backend:
   name: github
-  repo: shepelenvlad/alina-furs      # e.g. alina/alina-furs
+  repo: alinafurse/alina-furs
   branch: main
   base_url: https://decap-proxy.shepelenvlad.workers.dev   # the small free login helper, see README.md
 

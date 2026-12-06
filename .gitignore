@@ -8,3 +8,12 @@
 
 .env*
 !.env.example
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# macOS
+.DS_Store
