@@ -31,11 +31,6 @@
       "label": "Вопросы",
       "href": "#faq",
       "children": []
-    },
-    {
-      "label": "Контакты",
-      "href": "#contact",
-      "children": []
     }
   ],
   "footer": {

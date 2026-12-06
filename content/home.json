@@ -317,8 +317,8 @@
       "Бессрочный доступ",
       "Обратная связь по практикам"
      ],
-     "buttonLabel": "Хочу сборник",
-     "buttonLink": "#contact"
+     "buttonLabel": "",
+     "buttonLink": ""
     },
     {
      "name": "Все 3 сборника",
@@ -333,8 +333,8 @@
       "Бессрочный доступ",
       "Обратная связь по практикам"
      ],
-     "buttonLabel": "Хочу все три",
-     "buttonLink": "#contact"
+     "buttonLabel": "",
+     "buttonLink": ""
     }
    ],
    "note": "Цены для новых клиенток. Если ты была у меня хоть раз — за тобой твоя цена год с последней сессии. Клиенткам сопровождения сборники −50%, разовых сессий — −25%."
@@ -354,34 +354,6 @@
      "answer": "Если ты была у меня хоть раз, за тобой твоя цена год с последней сессии."
     }
    ]
-  },
-  {
-   "buttonLabel": "Отправить",
-   "successMessage": "Сообщение отправлено",
-   "subjectPlaceholder": "Тема",
-   "namePlaceholder": "Имя",
-   "messagePlaceholder": "Сообщение",
-   "contacts": [
-    {
-     "icon": "telegram",
-     "label": "Telegram-канал",
-     "value": "@alinafurss",
-     "link": "https://t.me/alinafurss"
-    },
-    {
-     "icon": "instagram",
-     "label": "Instagram",
-     "value": "@alinafurss",
-     "link": "https://instagram.com/alinafurss"
-    }
-   ],
-   "anchor": "contact",
-   "emailPlaceholder": "Email",
-   "subtitle": "Напиши мне — отвечу лично",
-   "title": "*Контакты*",
-   "type": "contact",
-   "formspreeUrl": "https://formspree.io/f/mojnplba",
-   "errorMessage": "Не удалось отправить, попробуйте позже"
   }
  ]
 }
