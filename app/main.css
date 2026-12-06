@@ -592,3 +592,6 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 .en-access b { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--wine); }
 .en-access span { font-size: 15px; }
 .en-card .btn { justify-self: start; }
+.md ul { list-style: none; padding: 0; margin: 0 0 1em; }
+.md ul li { position: relative; padding-left: 22px; margin-bottom: 8px; }
+.md ul li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
