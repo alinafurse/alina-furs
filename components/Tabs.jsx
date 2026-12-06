@@ -22,7 +22,7 @@ export default function Tabs({ block }) {
         </div>
         {t && (
           <div className="glass tab-card" key={active}>
-            {t.image && <div className="tab-img"><img src={t.image} alt="" /></div>}
+            {t.image && <div className="tab-img"><img src={t.image} alt="" style={t.imagePosition ? { objectPosition: t.imagePosition } : undefined} /></div>}
             <div className="tab-body">
               <h3 className="h3"><Lines text={t.heading} /></h3>
               <ul className="dots">

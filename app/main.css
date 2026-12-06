@@ -469,3 +469,6 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
   .hero .wrap { padding-left: calc(var(--gutter) + 14px); padding-right: calc(var(--gutter) + 14px); }
   .hero .frame { left: 12px; right: 12px; bottom: 12px; }
 }
+/* Фото сборников — вертикальные */
+.tab-img img { aspect-ratio: 4 / 5; }
+@media (min-width: 900px) { .tab-img img { aspect-ratio: auto; min-height: 640px; } }
