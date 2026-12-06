@@ -26,6 +26,11 @@ export default function Hero({ block }) {
           )}
           <span className="gold-line" aria-hidden="true"></span>
           {main.text && <p className="hero-lead"><Lines text={main.text} /></p>}
+          {block.trust && (
+            <ul className="hero-trust">
+              {block.trust.split('·').map((t, i) => <li key={i}>{t.trim()}</li>)}
+            </ul>
+          )}
           <div className="btn-row">
             {main.buttonLabel && main.isVideo && (
               <a href={main.buttonLink} className="glightbox btn btn-ghost">
@@ -34,6 +39,9 @@ export default function Hero({ block }) {
             )}
             {main.buttonLabel && !main.isVideo && (
               <a href={main.buttonLink} className={`btn ${light ? 'btn-wine' : 'btn-gold'}`}>{main.buttonLabel}</a>
+            )}
+            {block.button2Label && (
+              <a href={block.button2Link || '#'} className="btn btn-ghost">{block.button2Label}</a>
             )}
           </div>
         </div>
