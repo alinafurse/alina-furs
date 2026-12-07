@@ -10,6 +10,7 @@ import Recognize from './Recognize';
 import Cta from './Cta';
 import Energy from './Energy';
 import NewYear from './NewYear';
+import Freebie from './Freebie';
 import Pricing from './Pricing';
 import Faq from './Faq';
 import Contact from './Contact';
@@ -28,6 +29,7 @@ const BLOCKS = {
   cta: Cta,
   energy: Energy,
   newyear: NewYear,
+  freebie: Freebie,
   pricing: Pricing,
   faq: Faq,
   contact: Contact,

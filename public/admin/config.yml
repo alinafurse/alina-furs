@@ -56,6 +56,8 @@ collections:
               - {label: "Описание", name: description, widget: text}
               - {label: "Имя в Copyright", name: copyrightName, widget: string}
               - {label: "Строка внизу", name: credits, widget: string}
+              - {label: "Дисклеймер", name: disclaimer, widget: text, required: false}
+              - {label: "Ссылка на политику", name: privacyLink, widget: string, required: false}
               - label: "Соцсети (пустые ссылки не показываются)"
                 name: socials
                 widget: list
@@ -128,6 +130,8 @@ collections:
                   - {label: "Акционная кнопка: текст", name: promoLabel, widget: string, required: false}
                   - {label: "Акционная кнопка: ссылка", name: promoLink, widget: string, required: false}
                   - {label: "Акционная кнопка: показывать до (ГГГГ-ММ-ДД)", name: promoUntil, widget: string, required: false}
+                  - {label: "Цитата под кнопками", name: quote, widget: string, required: false}
+                  - {label: "Подпись к цитате", name: quoteBy, widget: string, required: false}
                   - {label: "Вторая кнопка: текст", name: button2Label, widget: string, required: false}
                   - {label: "Вторая кнопка: ссылка", name: button2Link, widget: string, required: false}
                   - {label: "Оформление первого экрана", name: mode, widget: select, default: sky, options: [{label: "Голубое (Небо)", value: sky}, {label: "Бежевое (Молоко)", value: milk}, {label: "Бордо (Вечер)", value: evening}]}
@@ -161,6 +165,7 @@ collections:
                   - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
                   - {label: "Заголовок (слово в *звёздочках* — курсивом)", name: title, widget: string}
                   - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
+                  - {label: "Плашка «Скоро открытие» (пусто — убрать)", name: soonBadge, widget: string, required: false}
                   - label: "Вкладки"
                     name: tabs
                     widget: list
@@ -238,6 +243,7 @@ collections:
                   - {label: "Заголовок", name: heading, widget: string}
                   - {label: "Текст", name: text, widget: text}
                   - {label: "Подробный текст (необязательно)", name: body, widget: markdown, required: false}
+                  - {label: "Строка под кнопкой", name: afterButton, widget: string, required: false}
                   - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                   - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
                   - label: "Пункты справа"
@@ -342,6 +348,7 @@ collections:
                       - {label: "Выделить", name: featured, widget: boolean, default: false}
                       - {label: "Что входит", name: features, widget: list, field: {label: "Пункт", name: item, widget: text}}
                   - {label: "Примечание", name: note, widget: string, required: false}
+                  - {label: "Подпись к свёрнутой программе", name: moreLabel, widget: string, required: false}
                   - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                   - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
               - label: "Энерготерапия / чистки"
@@ -366,6 +373,24 @@ collections:
                       - {label: "Пояснение", name: text, widget: string}
                   - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                   - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
+              - label: "Бесплатный старт"
+                name: freebie
+                widget: object
+                fields:
+                  - {name: anchor, widget: hidden, default: free}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
+                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
+                  - label: "Карточки"
+                    name: items
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - {label: "Метка", name: tag, widget: string, required: false}
+                      - {label: "Заголовок", name: title, widget: string}
+                      - {label: "Текст", name: text, widget: text, required: false}
+                      - {label: "Текст кнопки", name: button, widget: string}
+                      - {label: "Ссылка", name: link, widget: string}
               - label: "Финальный призыв"
                 name: cta
                 widget: object
@@ -394,6 +419,7 @@ collections:
                       - {label: "Название колонки", name: title, widget: string}
                       - {label: "Пункты", name: items, widget: list, field: {label: "Пункт", name: item, widget: text}}
                   - {label: "Текст внизу", name: note, widget: text, required: false}
+                  - {label: "Строка под кнопкой", name: afterButton, widget: string, required: false}
                   - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                   - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
               - label: "Отзывы (текстом)"

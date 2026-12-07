@@ -16,6 +16,7 @@ export default function Consultation({ block }) {
           {block.buttonLabel && (
             <a href={block.buttonLink || '#'} className="btn btn-gold">{block.buttonLabel}</a>
           )}
+          {block.afterButton && <p className="after-btn">{block.afterButton}</p>}
         </div>
         <div className="steps">
           {(block.items || []).map((it, i) => (

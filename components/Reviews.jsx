@@ -61,7 +61,7 @@ export default function Reviews({ block }) {
             </figure>
           ))}
         </div>
-        {g.items.length > 1 && <div className="rv-hint">листай →</div>}
+        {g.items.length > 1 && <div className="rv-hint">листай → · нажми на скрин, чтобы увеличить</div>}
         {!all && g.items.length > limit && (
           <div className="rv-more">
             <button type="button" className="btn btn-wine" onClick={() => setAll(true)}>

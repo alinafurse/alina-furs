@@ -629,3 +629,40 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 .milk .soon-t { color: var(--wine); }
 @media (max-width: 899px) { .soon .btn { width: 100%; } }
 @media (max-width: 899px) { body { padding-bottom: 76px; } }
+
+/* Первый экран: одна главная кнопка + ссылки + цитата */
+.hero-ctas { margin-top: 28px; display: grid; gap: 14px; justify-items: start; }
+.hero-main { min-width: min(100%, 320px); }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.hero-links a { font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--wine); border-bottom: 1px solid rgba(91, 36, 51, .3); padding-bottom: 2px; }
+.evening .hero-links a { color: var(--gold-light); border-color: rgba(227, 195, 142, .4); }
+@media (max-width: 899px) { .hero-main { width: 100%; } }
+.hero-quote { margin: 26px 0 0; padding-left: 16px; border-left: 1.5px solid var(--gold); }
+.hero-quote blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.3; color: var(--wine); }
+.hero-quote figcaption { margin-top: 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+/* Простройка: свернутые этапы */
+.ny-more summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; border: 1px solid rgba(201, 164, 106, .5); border-radius: 22px; font-family: var(--serif); font-size: 24px; color: var(--gold-light); }
+.ny-more summary::-webkit-details-marker { display: none; }
+.ny-more summary .plus::before, .ny-more summary .plus::after { background: var(--gold-light); }
+.ny-more[open] summary { margin-bottom: 16px; }
+.ny-more[open] .plus::after { transform: rotate(0); }
+/* Под кнопками записи */
+.after-btn { margin: 12px 0 0; font-size: 14px; opacity: .8; }
+/* Бесплатный старт */
+.free-grid { display: grid; gap: 16px; }
+@media (min-width: 800px) { .free-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.free-card { display: grid; gap: 12px; align-content: start; padding: 28px 24px; transition: transform .25s; }
+.free-card:hover { transform: translateY(-3px); }
+.free-card p { margin: 0; }
+.free-card .btn { justify-self: start; margin-top: 6px; }
+/* Плашка «скоро» на светлом */
+.soon-light { color: var(--wine); border-color: var(--wine); }
+/* Подвал */
+.foot-disc { max-width: 560px; margin: 0 auto 14px; font-size: 12.5px; opacity: .6; }
+.foot-copy a { border-bottom: 1px solid rgba(243, 232, 218, .3); }
+/* Мелочи на телефоне */
+@media (max-width: 767px) {
+  .kicker { letter-spacing: .2em; font-size: 11px; }
+  .tab-img img { aspect-ratio: 16 / 10; max-height: 260px; }
+  .rv, .rv-shot { flex-basis: 90%; }
+}

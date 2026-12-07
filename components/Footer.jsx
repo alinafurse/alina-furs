@@ -13,8 +13,10 @@ export default function Footer({ footer, logo }) {
           </div>
         )}
         <span className="gold-line" aria-hidden="true"></span>
+        {footer.disclaimer && <p className="foot-disc">{footer.disclaimer}</p>}
         <div className="foot-copy">
           © {footer.copyrightName}{footer.credits ? ` · ${footer.credits}` : ''}
+          {footer.privacyLink && <> · <a href={footer.privacyLink}>Политика конфиденциальности</a></>}
         </div>
       </div>
     </footer>

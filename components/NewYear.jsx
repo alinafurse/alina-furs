@@ -19,14 +19,17 @@ export default function NewYear({ block }) {
         <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
         <div className="two-col ny-top">
           <div className="md" data-aos="fade-up"><Markdown>{block.body}</Markdown></div>
-          <div className="ny-stages" data-aos="fade-up" data-aos-delay="100">
-            {(block.stages || []).map((st, i) => (
-              <div key={i} className="ny-stage">
-                <div className="kicker">{st.title}</div>
-                <ul className="dashes">{(st.items || []).map((it, k) => <li key={k}>{it}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <details className="ny-more" data-aos="fade-up" data-aos-delay="100">
+            <summary>{block.moreLabel || 'Что будет на сессии'}<span className="plus" aria-hidden="true"></span></summary>
+            <div className="ny-stages">
+              {(block.stages || []).map((st, i) => (
+                <div key={i} className="ny-stage">
+                  <div className="kicker">{st.title}</div>
+                  <ul className="dashes">{(st.items || []).map((it, k) => <li key={k}>{it}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
         <div className="plans n2 ny-plans">
           {(block.plans || []).map((p, i) => (

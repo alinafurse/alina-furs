@@ -1,6 +1,6 @@
 import Lines from './Lines';
 import Accent from './Accent';
-import TimedLink from './TimedLink';
+import HeroCtas from './HeroCtas';
 
 // Первый экран (режим «Вечер»): первый слайд — главный, остальные — карточки-«двери» ниже.
 export default function Hero({ block }) {
@@ -32,22 +32,17 @@ export default function Hero({ block }) {
               {block.trust.split('·').map((t, i) => <li key={i}>{t.trim()}</li>)}
             </ul>
           )}
-          <div className="btn-row">
-            {main.buttonLabel && main.isVideo && (
-              <a href={main.buttonLink} className="glightbox btn btn-ghost">
-                <span className="play" aria-hidden="true">▶</span>{main.buttonLabel}
-              </a>
-            )}
-            {block.promoLabel && (
-              <TimedLink until={block.promoUntil} href={block.promoLink || '#'} className="btn btn-gold">{block.promoLabel}</TimedLink>
-            )}
-            {main.buttonLabel && !main.isVideo && (
-              <a href={main.buttonLink} className={`btn ${light ? 'btn-wine' : 'btn-gold'}`}>{main.buttonLabel}</a>
-            )}
-            {block.button2Label && (
-              <a href={block.button2Link || '#'} className="btn btn-ghost">{block.button2Label}</a>
-            )}
-          </div>
+          <HeroCtas
+            promo={block.promoLabel ? { label: block.promoLabel, link: block.promoLink, until: block.promoUntil } : null}
+            main={main.buttonLabel ? { label: main.buttonLabel, link: main.buttonLink } : null}
+            links={block.button2Label ? [{ label: block.button2Label, link: block.button2Link }] : []}
+          />
+          {block.quote && (
+            <figure className="hero-quote">
+              <blockquote>«{block.quote}»</blockquote>
+              {block.quoteBy && <figcaption>{block.quoteBy}</figcaption>}
+            </figure>
+          )}
         </div>
       </div>
       {doors.length > 0 && (

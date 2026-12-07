@@ -36,7 +36,7 @@ export default function Pricing({ block }) {
             </div>
           ))}
         </div>
-        {block.note && <p className="plans-note">{block.note}</p>}
+        {block.note && <p className="plans-note" style={{ whiteSpace: "pre-line" }}>{block.note}</p>}
         {block.soonText && (
           <div className="soon" data-aos="fade-up">
             <p className="soon-t">{block.soonText}</p>

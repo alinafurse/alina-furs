@@ -21,6 +21,7 @@ export default function Recognize({ block }) {
           <div className="rec-foot" data-aos="fade-up">
             {block.note && <p className="lead">{block.note}</p>}
             {block.buttonLabel && <a href={block.buttonLink || '#'} className="btn btn-wine">{block.buttonLabel}</a>}
+            {block.afterButton && <p className="after-btn">{block.afterButton}</p>}
           </div>
         )}
       </div>

@@ -12,6 +12,7 @@ export default function Tabs({ block }) {
     <section id={block.anchor} className="sec sky">
       <div className="wrap">
         <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
+        {block.soonBadge && <div className="soon-badge soon-light">{block.soonBadge}</div>}
         <div className="pills" role="tablist" data-aos="fade-up">
           {tabs.map((tb, i) => (
             <button key={i} type="button" role="tab" aria-selected={i === active}

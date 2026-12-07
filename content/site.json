@@ -9,8 +9,8 @@
       "until": "2026-12-25"
     },
     {
-      "label": "Узнаёшь себя?",
-      "href": "#recognize",
+      "label": "Обо мне",
+      "href": "#portfolio",
       "children": []
     },
     {
@@ -29,18 +29,8 @@
       "children": []
     },
     {
-      "label": "Обо мне",
-      "href": "#portfolio",
-      "children": []
-    },
-    {
       "label": "Сборники практик",
       "href": "#features",
-      "children": []
-    },
-    {
-      "label": "Цены",
-      "href": "#pricing",
       "children": []
     },
     {
@@ -70,7 +60,9 @@
       }
     ],
     "copyrightName": "Алина Фурс",
-    "credits": "2026"
+    "credits": "2026",
+    "disclaimer": "Консультации не являются медицинской услугой и не заменяют помощь психиатра или врача.",
+    "privacyLink": "/privacy/"
   },
   "chatButton": {
     "enabled": false,
@@ -82,7 +74,7 @@
   },
   "stickyLabel": "Личные сессии",
   "stickyLink": "#pricing",
-  "sticky2Label": "Сборники практик",
+  "sticky2Label": "Сборники (скоро)",
   "sticky2Link": "#features",
   "sticky3Label": "Простройка 2027",
   "sticky3Link": "#new-year",
