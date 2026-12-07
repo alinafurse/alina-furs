@@ -444,6 +444,10 @@ collections:
                       - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
                       - {label: "Ссылка кнопки (оплата)", name: buttonLink, widget: string, required: false}
                   - {label: "Примечание под ценами", name: note, widget: text, required: false}
+                  - {label: "Плашка «Скоро открытие» (пусто — убрать)", name: soonBadge, widget: string, required: false}
+                  - {label: "Текст предзапуска", name: soonText, widget: string, required: false}
+                  - {label: "Кнопка предзапуска: текст", name: soonButton, widget: string, required: false}
+                  - {label: "Кнопка предзапуска: ссылка", name: soonLink, widget: string, required: false}
                   - label: "Почему стоит (строки над тарифами)"
                     name: perks
                     widget: list

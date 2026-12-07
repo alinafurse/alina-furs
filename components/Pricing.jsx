@@ -9,6 +9,7 @@ export default function Pricing({ block }) {
       {mode === 'evening' && <div className="frame" aria-hidden="true"></div>}
       <div className="wrap">
         <SectionTitle kicker={block.kicker} title={block.title} subtitle={block.subtitle} />
+        {block.soonBadge && <div className="soon-badge">{block.soonBadge}</div>}
         {(block.perks || []).length > 0 && (
           <ul className="perks" data-aos="fade-up">
             {block.perks.map((pk, i) => <li key={i}><b>{pk.title}</b>{pk.text && <span>{pk.text}</span>}</li>)}
@@ -36,6 +37,12 @@ export default function Pricing({ block }) {
           ))}
         </div>
         {block.note && <p className="plans-note">{block.note}</p>}
+        {block.soonText && (
+          <div className="soon" data-aos="fade-up">
+            <p className="soon-t">{block.soonText}</p>
+            {block.soonButton && <a href={block.soonLink} target="_blank" rel="noopener noreferrer" className={`btn ${mode === 'evening' ? 'btn-gold' : 'btn-wine'}`}>{block.soonButton}</a>}
+          </div>
+        )}
       </div>
     </section>
   );
