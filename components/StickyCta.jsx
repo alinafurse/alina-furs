@@ -12,16 +12,13 @@ export default function StickyCta({ label, href, label2, href2, label3, href3, u
       es.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
       update();
     };
-    // Блоки с ценами и финалом — прячемся, когда они заметно на экране.
+    // Прячемся только в самом конце страницы (финальный призыв и подвал), чтобы кнопки не мигали.
     const ioBlocks = new IntersectionObserver(cb, { threshold: 0.15 });
-    document.querySelectorAll('.prices, .cta, .footer, .ny-plans').forEach((el) => ioBlocks.observe(el));
-    // Другие кнопки — прячемся, только когда они в нижней части экрана (там, где наши кнопки).
-    const ioBtns = new IntersectionObserver(cb, { rootMargin: '-65% 0px 0px 0px' });
-    document.querySelectorAll('.cons-text .btn, .rec-foot .btn, .en-card .btn, .ny-cta .btn').forEach((el) => ioBtns.observe(el));
+    document.querySelectorAll('.cta, .footer').forEach((el) => ioBlocks.observe(el));
     const update = () => setShow(window.scrollY > window.innerHeight * 0.9 && visible.size === 0);
     window.addEventListener('scroll', update, { passive: true });
     update();
-    return () => { ioBlocks.disconnect(); ioBtns.disconnect(); window.removeEventListener('scroll', update); };
+    return () => { ioBlocks.disconnect(); window.removeEventListener('scroll', update); };
   }, []);
   if (!label) return null;
   return (

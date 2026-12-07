@@ -628,3 +628,4 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 .soon-t { margin: 0; font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.3; color: var(--gold-light); }
 .milk .soon-t { color: var(--wine); }
 @media (max-width: 899px) { .soon .btn { width: 100%; } }
+@media (max-width: 899px) { body { padding-bottom: 76px; } }
