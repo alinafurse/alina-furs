@@ -80,11 +80,11 @@
     "messagePlaceholder": "Напиши то что на душе",
     "formspreeUrl": "https://formspree.io/f/mojnplba"
   },
-  "stickyLabel": "Сессия",
+  "stickyLabel": "Личные сессии",
   "stickyLink": "#pricing",
-  "sticky2Label": "Сборники",
+  "sticky2Label": "Сборники практик",
   "sticky2Link": "#features",
-  "sticky3Label": "2027 ✨",
+  "sticky3Label": "Простройка 2027",
   "sticky3Link": "#new-year",
   "sticky3Until": "2026-12-25"
 }
