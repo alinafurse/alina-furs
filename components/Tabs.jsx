@@ -26,6 +26,7 @@ export default function Tabs({ block }) {
             <div className="tab-body">
               <h3 className="h3"><Lines text={t.heading} /></h3>
               {t.promise && <p className="tab-promise">{t.promise}</p>}
+              {(t.list1 || []).length > 0 && t.list1Title && <h4 className="h4">{t.list1Title}</h4>}
               {(t.list1 || []).length > 0 && (
                 <ul className="dots">
                   {t.list1.map((li, k) => <li key={k}>{li}</li>)}

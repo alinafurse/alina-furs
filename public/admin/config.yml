@@ -164,6 +164,7 @@ collections:
                       - {label: "Название вкладки", name: label, widget: string}
                       - {label: "Заголовок внутри", name: heading, widget: text}
                       - {label: "Обещание одной строкой", name: promise, widget: string, required: false}
+                      - {label: "Заголовок первого списка", name: list1Title, widget: string, required: false}
                       - {label: "Первый список (необязательно)", name: list1, widget: list, required: false, field: {label: "Пункт", name: item, widget: text}}
                       - {label: "Заголовок второго списка", name: listTitle, widget: string, required: false}
                       - {label: "Второй список", name: list2, widget: list, required: false, field: {label: "Пункт", name: item, widget: text}}
