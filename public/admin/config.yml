@@ -125,6 +125,9 @@ collections:
                   - {label: "Фото на первом экране", name: photo, widget: image, required: false}
                   - {label: "Строка под заголовком (через ·)", name: gifts, widget: string, required: false}
                   - {label: "Строка доверия (через ·)", name: trust, widget: string, required: false}
+                  - {label: "Акционная кнопка: текст", name: promoLabel, widget: string, required: false}
+                  - {label: "Акционная кнопка: ссылка", name: promoLink, widget: string, required: false}
+                  - {label: "Акционная кнопка: показывать до (ГГГГ-ММ-ДД)", name: promoUntil, widget: string, required: false}
                   - {label: "Вторая кнопка: текст", name: button2Label, widget: string, required: false}
                   - {label: "Вторая кнопка: ссылка", name: button2Link, widget: string, required: false}
                   - {label: "Оформление первого экрана", name: mode, widget: select, default: sky, options: [{label: "Голубое (Небо)", value: sky}, {label: "Бежевое (Молоко)", value: milk}, {label: "Бордо (Вечер)", value: evening}]}

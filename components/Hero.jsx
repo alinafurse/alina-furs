@@ -1,5 +1,6 @@
 import Lines from './Lines';
 import Accent from './Accent';
+import TimedLink from './TimedLink';
 
 // Первый экран (режим «Вечер»): первый слайд — главный, остальные — карточки-«двери» ниже.
 export default function Hero({ block }) {
@@ -36,6 +37,9 @@ export default function Hero({ block }) {
               <a href={main.buttonLink} className="glightbox btn btn-ghost">
                 <span className="play" aria-hidden="true">▶</span>{main.buttonLabel}
               </a>
+            )}
+            {block.promoLabel && (
+              <TimedLink until={block.promoUntil} href={block.promoLink || '#'} className="btn btn-gold">{block.promoLabel}</TimedLink>
             )}
             {main.buttonLabel && !main.isVideo && (
               <a href={main.buttonLink} className={`btn ${light ? 'btn-wine' : 'btn-gold'}`}>{main.buttonLabel}</a>
