@@ -72,6 +72,8 @@ export default function RootLayout({ children }) {
         <ChatButton chat={site.chatButton} accent="#5b2433" />
         <StickyCta label={site.stickyLabel} href={site.stickyLink} label2={site.sticky2Label} href2={site.sticky2Link} label3={site.sticky3Label} href3={site.sticky3Link} until3={site.sticky3Until} />
         <Effects />
+        {/* Cloudflare Web Analytics — статистика посещений без cookie */}
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "365d68f2e0d7478882562734d2bfe699"}'></script>
       </body>
     </html>
   );
