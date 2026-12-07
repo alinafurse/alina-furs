@@ -434,6 +434,8 @@ collections:
                     fields:
                       - {label: "Вопрос", name: question, widget: string}
                       - {label: "Ответ", name: answer, widget: text}
+                      - {label: "Ссылка под ответом (необязательно)", name: link, widget: string, required: false}
+                      - {label: "Текст ссылки", name: linkLabel, widget: string, required: false}
               - label: "Контакты и форма"
                 name: contact
                 widget: object

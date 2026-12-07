@@ -9,7 +9,7 @@ export default function Faq({ block }) {
           {(block.items || []).map((it, i) => (
             <details key={i} open={i === 0}>
               <summary>{it.question}<span className="plus" aria-hidden="true"></span></summary>
-              <div className="answer">{it.answer}</div>
+              <div className="answer">{it.answer}{it.link && <><br /><a className="faq-link" href={it.link}>{it.linkLabel || 'Подробнее'} →</a></>}</div>
             </details>
           ))}
         </div>

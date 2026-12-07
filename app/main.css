@@ -598,3 +598,5 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 .md ul { list-style: none; padding: 0; margin: 0 0 1em; }
 .md ul li { position: relative; padding-left: 22px; margin-bottom: 8px; }
 .md ul li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+.faq-link { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--wine); border-bottom: 1px solid rgba(91, 36, 51, .35); }
