@@ -600,3 +600,19 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 .md ul li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 
 .faq-link { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--wine); border-bottom: 1px solid rgba(91, 36, 51, .35); }
+
+/* Новогодние сессии */
+.ny-top { margin-bottom: 40px; }
+.ny .md { color: var(--cream); }
+.ny .md strong { color: var(--gold-light); font-weight: 500; }
+.ny-stages { display: grid; gap: 16px; }
+.ny-stage { border: 1px solid rgba(201, 164, 106, .4); border-radius: 22px; padding: 22px 22px 6px; background: rgba(255, 255, 255, .04); }
+.ny-stage .kicker { margin-bottom: 14px; }
+.ny-stage .dashes { font-size: 15.5px; }
+.ny-cta { margin-top: 32px; }
+@media (max-width: 899px) { .ny-cta .btn { width: 100%; } }
+@media (max-width: 899px) {
+  .sc-ny { background: linear-gradient(160deg, var(--wine), var(--wine-deep)); color: var(--gold-light); border: 1px solid var(--gold); }
+  .sticky-cta a { letter-spacing: .04em; padding: 6px 6px; }
+}
+.evening .plan.featured .plan-hl { background: rgba(91, 36, 51, .1); color: var(--wine); }

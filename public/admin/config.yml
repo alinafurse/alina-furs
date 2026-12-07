@@ -309,6 +309,38 @@ collections:
                       - {label: "Скриншот отзыва", name: image, widget: image}
                       - {label: "Имя", name: name, widget: string, required: false}
                       - {label: "Звёзд (0-5)", name: stars, widget: number, default: 5, min: 0, max: 5, value_type: int}
+              - label: "Сезонный запуск (новогодние сессии)"
+                name: newyear
+                widget: object
+                fields:
+                  - {name: anchor, widget: hidden, default: new-year}
+                  - {label: "Показывать до (ГГГГ-ММ-ДД)", name: until, widget: string, required: false}
+                  - {label: "Надпись над заголовком", name: kicker, widget: string, required: false}
+                  - {label: "Заголовок", name: title, widget: string}
+                  - {label: "Подзаголовок", name: subtitle, widget: string, required: false}
+                  - {label: "Текст", name: body, widget: markdown}
+                  - label: "Этапы"
+                    name: stages
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - {label: "Название", name: title, widget: string}
+                      - {label: "Пункты", name: items, widget: list, field: {label: "Пункт", name: item, widget: text}}
+                  - label: "Тарифы"
+                    name: plans
+                    widget: list
+                    summary: "{{fields.name}}"
+                    fields:
+                      - {label: "Название", name: name, widget: string}
+                      - {label: "Цена", name: price, widget: string}
+                      - {label: "Валюта", name: currency, widget: string, default: "₽"}
+                      - {label: "Рядом с ценой (например: или 85 €)", name: unit, widget: string, required: false}
+                      - {label: "Цена для клиенток", name: client, widget: string, required: false}
+                      - {label: "Выделить", name: featured, widget: boolean, default: false}
+                      - {label: "Что входит", name: features, widget: list, field: {label: "Пункт", name: item, widget: text}}
+                  - {label: "Примечание", name: note, widget: string, required: false}
+                  - {label: "Текст кнопки", name: buttonLabel, widget: string, required: false}
+                  - {label: "Ссылка кнопки", name: buttonLink, widget: string, required: false}
               - label: "Энерготерапия / чистки"
                 name: energy
                 widget: object

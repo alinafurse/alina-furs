@@ -3,6 +3,12 @@
   "logo": "/uploads/logo.png",
   "nav": [
     {
+      "label": "Простройка 2027",
+      "href": "#new-year",
+      "children": [],
+      "until": "2026-12-25"
+    },
+    {
       "label": "Узнаёшь себя?",
       "href": "#recognize",
       "children": []
@@ -74,8 +80,11 @@
     "messagePlaceholder": "Напиши то что на душе",
     "formspreeUrl": "https://formspree.io/f/mojnplba"
   },
-  "stickyLabel": "Записаться",
+  "stickyLabel": "Сессия",
   "stickyLink": "#pricing",
-  "sticky2Label": "Сборники практик",
-  "sticky2Link": "#features"
+  "sticky2Label": "Сборники",
+  "sticky2Link": "#features",
+  "sticky3Label": "2027 ✨",
+  "sticky3Link": "#new-year",
+  "sticky3Until": "2026-12-25"
 }

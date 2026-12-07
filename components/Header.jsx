@@ -17,6 +17,9 @@ export default function Header({ site }) {
   }, []);
 
   const close = () => setOpen(false);
+  const [now, setNow] = useState(null);
+  useEffect(() => setNow(Date.now()), []);
+  const nav = site.nav.filter((n) => !n.until || now === null || now <= new Date(n.until + 'T23:59:59').getTime());
 
   return (
     <header className={`header${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}`}>
@@ -26,7 +29,7 @@ export default function Header({ site }) {
         </a>
         <nav className="nav" aria-label="Меню">
           <ul>
-            {site.nav.map((item, i) => (
+            {nav.map((item, i) => (
               <li key={i} className={item.children && item.children.length ? 'has-sub' : ''}>
                 <a href={item.href} onClick={close}>{item.label}</a>
                 {item.children && item.children.length > 0 && (
