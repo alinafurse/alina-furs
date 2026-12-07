@@ -564,19 +564,22 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
 .cta-in .gold-line { margin-inline: auto; }
 .cta-in .btn-row { justify-content: center; }
 
-/* Плавающая кнопка */
+/* Плавающие кнопки (телефон) */
 .sticky-cta { display: none; }
 @media (max-width: 899px) {
   .sticky-cta {
-    display: flex; align-items: center; justify-content: center; position: fixed; z-index: 45;
-    left: 16px; right: 76px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); min-height: 50px;
-    border-radius: 100px; background: var(--wine); color: var(--cream);
-    font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
-    box-shadow: 0 14px 30px -14px rgba(43, 26, 30, .6);
+    display: flex; gap: 8px; position: fixed; z-index: 45;
+    left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 6px; border-radius: 100px; background: rgba(247, 241, 232, .92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 30px -14px rgba(43, 26, 30, .55);
     opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s;
   }
   .sticky-cta.on { opacity: 1; transform: none; pointer-events: auto; }
-  .to-top { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .sticky-cta a { flex: 1 1 0; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 10px; border-radius: 100px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+  .sc-main { background: var(--wine); color: var(--cream); }
+  .sc-alt { background: var(--gold-light); color: var(--wine-deep); }
+  .to-top { display: none; }
 }
 
 /* Подвал: соцсети */

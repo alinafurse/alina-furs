@@ -74,6 +74,8 @@
     "messagePlaceholder": "Напиши то что на душе",
     "formspreeUrl": "https://formspree.io/f/mojnplba"
   },
-  "stickyLabel": "Записаться на сессию",
-  "stickyLink": "#pricing"
+  "stickyLabel": "Записаться",
+  "stickyLink": "#pricing",
+  "sticky2Label": "Сборники практик",
+  "sticky2Link": "#features"
 }

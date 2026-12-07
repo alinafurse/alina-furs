@@ -94,6 +94,8 @@ collections:
                   - {label: "Подпись (Telegram, Instagram…)", name: label, widget: string, required: false}
           - {label: "Кнопка внизу экрана на телефоне: текст", name: stickyLabel, widget: string, required: false}
           - {label: "Кнопка внизу экрана на телефоне: ссылка", name: stickyLink, widget: string, required: false}
+          - {label: "Вторая кнопка внизу экрана: текст", name: sticky2Label, widget: string, required: false}
+          - {label: "Вторая кнопка внизу экрана: ссылка", name: sticky2Link, widget: string, required: false}
           - label: "Плавающая кнопка «Как мы можем помочь?»"
             name: chatButton
             widget: object

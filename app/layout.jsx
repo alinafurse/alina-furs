@@ -70,7 +70,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer footer={site.footer} />
         <ChatButton chat={site.chatButton} accent="#5b2433" />
-        <StickyCta label={site.stickyLabel} href={site.stickyLink} />
+        <StickyCta label={site.stickyLabel} href={site.stickyLink} label2={site.sticky2Label} href2={site.sticky2Link} />
         <Effects />
       </body>
     </html>
