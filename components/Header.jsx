@@ -17,6 +17,13 @@ export default function Header({ site }) {
   }, []);
 
   const close = () => setOpen(false);
+  useEffect(() => {
+    const el = document.querySelector('.chips');
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const t1 = setTimeout(() => el.scrollTo({ left: 120, behavior: 'smooth' }), 900);
+    const t2 = setTimeout(() => el.scrollTo({ left: 0, behavior: 'smooth' }), 1700);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
   const [now, setNow] = useState(null);
   useEffect(() => setNow(Date.now()), []);
   const nav = site.nav.filter((n) => !n.until || now === null || now <= new Date(n.until + 'T23:59:59').getTime());
@@ -43,6 +50,7 @@ export default function Header({ site }) {
             ))}
           </ul>
         </nav>
+        <button type="button" className="menu-label" onClick={() => setOpen(!open)} aria-hidden="true" tabIndex={-1}>{open ? 'Закрыть' : 'Меню'}</button>
         <button type="button" className="burger" aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
                 aria-expanded={open} onClick={() => setOpen(!open)}>
           <span></span><span></span>
