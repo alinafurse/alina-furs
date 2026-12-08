@@ -666,3 +666,18 @@ body.hero-is-light .header:not(.scrolled):not(.open) .burger span { background: 
   .tab-img img { aspect-ratio: 16 / 10; max-height: 260px; }
   .rv, .rv-shot { flex-basis: 90%; }
 }
+
+/* Телефон: полоска разделов под шапкой, всегда видна */
+.chips { display: none; }
+@media (max-width: 1099px) {
+  :root { --header-h: 108px; }
+  .header { flex-direction: column; align-items: stretch; justify-content: flex-start; background: rgba(247, 241, 232, .96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(201, 164, 106, .35); }
+  .header-row { height: 64px; flex: none; }
+  .header:not(.scrolled):not(.open) .burger span { background: var(--ink); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 var(--gutter) 10px; flex: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; padding: 7px 14px; border-radius: 100px; border: 1px solid rgba(91, 36, 51, .25); background: rgba(255, 255, 255, .6); font-size: 13px; font-weight: 500; color: var(--wine); white-space: nowrap; }
+  .chip:first-child { background: var(--wine); color: var(--cream); border-color: var(--wine); }
+  .header.open .chips { display: none; }
+  .nav { inset: 64px 0 0 0; }
+}

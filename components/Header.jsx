@@ -48,6 +48,11 @@ export default function Header({ site }) {
           <span></span><span></span>
         </button>
       </div>
+      <nav className="chips" aria-label="Разделы">
+        {nav.map((item, i) => (
+          <a key={i} href={item.href} className="chip" onClick={close}>{item.label}</a>
+        ))}
+      </nav>
     </header>
   );
 }
