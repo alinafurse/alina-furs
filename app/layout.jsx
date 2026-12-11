@@ -55,6 +55,7 @@ export default function RootLayout({ children }) {
     <html lang="ru">
       <head>
         <meta name="theme-color" content="#5b2433" />
+        <meta name="build" content="2026-12-11a" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
