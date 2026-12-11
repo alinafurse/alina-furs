@@ -22,6 +22,9 @@ export default {
         });
       }
     } catch (e) {}
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    const out = new Response(res.body, res);
+    out.headers.set('x-visit-counter', 'on');
+    return out;
   },
 };
