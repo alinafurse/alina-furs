@@ -3,12 +3,6 @@
   "logo": "/uploads/logo.png",
   "nav": [
     {
-      "label": "Простройка 2027",
-      "href": "#new-year",
-      "children": [],
-      "until": "2026-12-25"
-    },
-    {
       "label": "Обо мне",
       "href": "#portfolio",
       "children": []
@@ -75,8 +69,5 @@
   "stickyLabel": "Личные сессии",
   "stickyLink": "#pricing",
   "sticky2Label": "Сборники (скоро)",
-  "sticky2Link": "#features",
-  "sticky3Label": "Простройка 2027",
-  "sticky3Link": "#new-year",
-  "sticky3Until": "2026-12-25"
+  "sticky2Link": "#features"
 }
